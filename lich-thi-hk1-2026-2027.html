@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lịch thi học kỳ 1 năm học 2026 - 2027</title>
+<style>
+:root{--bg:#f2f4f7;--card:#fff;--ink:#14202e;--sub:#5b6b7c;--line:#dde3ea;--chip:#eaeef3;--red:#b8112c;--redbg:#fbe9ec;--ok:#1d7a4d;--okbg:#e3f4ea;--warn:#8a5a00;--warnbg:#fdf0d5}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1620;--card:#18222f;--ink:#e8edf3;--sub:#93a3b5;--line:#2a3646;--chip:#223042;--red:#ff7a8c;--redbg:#3a1c24;--ok:#6fd49c;--okbg:#17321f;--warn:#f0c46a;--warnbg:#35290f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:8px 0 16px}
+h1{font-size:20px;font-weight:600;margin:0}
+#clock{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.hero{background:var(--red);color:#fff;border-radius:14px;padding:18px 20px;margin-bottom:18px}
+@media(prefers-color-scheme:dark){.hero{background:#7d1226;color:#fff}}
+.hero .l{font-size:13px;opacity:.85}
+.hero .n{font-size:22px;font-weight:600;margin:2px 0 8px}
+.hero .cd{font-size:34px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.5px;line-height:1.15}
+.hero .w{font-size:13px;opacity:.9;margin-top:8px}
+.card{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.card.past{opacity:.55}
+.card.next{border-color:var(--red);border-width:2px}
+.dt{background:var(--chip);border-radius:10px;text-align:center;padding:8px 0;align-self:start}
+.dt b{display:block;font-size:22px;line-height:1.1}
+.dt span{font-size:12px;color:var(--sub)}
+.hd{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:flex-start}
+.hd h2{margin:0;font-size:16px;font-weight:600}
+.hd p{margin:0;font-size:13px;color:var(--sub)}
+.st{font-size:12px;padding:3px 10px;border-radius:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.st.up{background:var(--chip);color:var(--ink)}
+.st.now{background:var(--warnbg);color:var(--warn);font-weight:600}
+.st.done{background:var(--okbg);color:var(--ok)}
+.st.nx{background:var(--redbg);color:var(--red);font-weight:600}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px 12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px}
+.g small{display:block;font-size:12px;color:var(--sub)}
+.ng{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:13px}
+.ng span{background:var(--chip);border-radius:8px;padding:3px 10px}
+.ng small{color:var(--sub)}
+.foot{font-size:12px;color:var(--sub);margin:16px 0 8px}
+@media(max-width:480px){.card{grid-template-columns:1fr}.dt{display:flex;gap:8px;justify-content:center;align-items:baseline;padding:6px}.hero .cd{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>Lịch thi học kỳ 1, năm học 2026 - 2027</h1><div id="clock"></div></div>
+  <div id="hero" class="hero"></div>
+  <div id="list"></div>
+  <p class="foot">Giờ theo múi giờ Việt Nam (UTC+7). Mỗi kíp được tính khoảng 2 giờ để hiển thị trạng thái "Đang diễn ra". Kíp 1: 07h00, kíp 2: 09h30, kíp 3: 12h30, kíp 4: 15h00, kíp 5: 17h30. Các môn có nhóm: hãy tra nhóm của bạn để biết đúng mã lớp thi.</p>
+</div>
+<script>
+var KIP={1:"07:00",2:"09:30",3:"12:30",4:"15:00",5:"17:30"};
+var DUR=2*3600*1000;
+var E=[
+{n:"Tiếng Nhật 5",hp:"JP2126",qt:"171228",lop:"CNTT Việt Nhật K69-7S",d:"2027-01-05",th:"Thứ 3",k:2,t:"T19",ph:"D9-502",ma:"208487",sl:32},
+{n:"Nhập môn kỹ thuật truyền thông",hp:"IT4593",qt:"171212",lop:"CNTT Việt Nhật K69-1S",d:"2027-01-06",th:"Thứ 4",k:5,t:"T19",ph:"Phòng máy_TTMT",g:[[1,"208332",43],[2,"208331",42],[3,"208330",42]]},
+{n:"Mạng máy tính",hp:"IT3080",qt:"171208",lop:"CNTT Việt Nhật K69-3S",d:"2027-01-07",th:"Thứ 5",k:5,t:"T19",ph:"Phòng máy_TTMT",g:[[1,"208031",40],[2,"208030",39]]},
+{n:"Thuật toán ứng dụng",hp:"IT3170",qt:"171210",lop:"CNTT Việt Nhật K69-2S",d:"2027-01-08",th:"Thứ 6",k:1,t:"T19",ph:"Phòng máy_TTMT",g:[[1,"208105",47],[2,"208104",47],[3,"208103",46]]},
+{n:"Tư tưởng Hồ Chí Minh",hp:"SSH1151",qt:"171233",lop:"CNTT Việt Nhật K69-2S",d:"2027-01-10",th:"Chủ nhật",k:1,t:"T19",ph:"D9-501",g:[[1,"205917",55],[2,"205916",55]]},
+{n:"Tiếng Nhật chuyên ngành 1",hp:"JP3110",qt:"171217",lop:"CNTT Việt Nhật K69-2C",d:"2027-01-12",th:"Thứ 3",k:3,t:"T20",ph:"D9-403, 502",ma:"208502",sl:45},
+{n:"Kỹ thuật phần mềm (Blend)",hp:"IT4082",qt:"171200",lop:"CNTT Việt Nhật K69-2S",d:"2027-01-13",th:"Thứ 4",k:4,t:"T20",ph:"Phòng máy_TTMT",g:[[1,"208267",44],[2,"208266",44],[3,"208265",44]]},
+{n:"Nguyên lý hệ điều hành",hp:"IT3070",qt:"171205",lop:"CNTT Việt Nhật K69-3C",d:"2027-01-15",th:"Thứ 6",k:5,t:"T20",ph:"Phòng máy_TTMT",g:[[1,"208022",62],[2,"208021",61]]},
+{n:"Nhập môn an toàn thông tin",hp:"IT4015",qt:"171202",lop:"CNTT Việt Nhật K69-2S",d:"2027-01-22",th:"Thứ 6",k:3,t:"T21",ph:"Phòng máy_TTMT",g:[[1,"208234",45],[2,"208235",44],[3,"208236",44]]}
+];
+E.forEach(function(e){e.s=new Date(e.d+"T"+KIP[e.k]+":00+07:00").getTime();});
+E.sort(function(a,b){return a.s-b.s;});
+var p2=function(x){return (x<10?"0":"")+x;};
+function fmt(ms){
+  var s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400);s-=d*86400;
+  var h=Math.floor(s/3600);s-=h*3600;var m=Math.floor(s/60);s-=m*60;
+  return d+" ngày "+p2(h)+":"+p2(m)+":"+p2(s);
+}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var list=document.getElementById("list");
+list.innerHTML=E.map(function(e,i){
+  var dd=e.d.split("-");
+  var g=e.g?'<div class="ng">'+e.g.map(function(x){return '<span><small>Nhóm '+x[0]+'</small> '+x[1]+' <small>· '+x[2]+' SV</small></span>';}).join("")+'</div>':"";
+  var extra=e.g?"":'<div><small>Mã lớp thi</small>'+e.ma+'</div><div><small>Sĩ số</small>'+e.sl+'</div>';
+  return '<div class="card" id="c'+i+'"><div class="dt"><b>'+dd[2]+'/'+dd[1]+'</b><span>'+e.th+'</span></div><div>'+
+  '<div class="hd"><div><h2>'+esc(e.n)+'</h2><p>'+e.hp+' · lớp QT '+e.qt+'</p></div><span class="st" id="s'+i+'"></span></div>'+
+  '<div class="g"><div><small>Kíp thi</small>Kíp '+e.k+' · '+KIP[e.k].replace(":","h")+'</div><div><small>Tuần</small>'+e.t+'</div><div><small>Lớp</small>'+e.lop+'</div><div><small>Phòng thi</small>'+esc(e.ph)+'</div>'+extra+'</div>'+g+'</div></div>';
+}).join("");
+function tick(){
+  var now=Date.now(),nx=-1,i;
+  for(i=0;i<E.length;i++){if(E[i].s+DUR>now){nx=i;break;}}
+  var nd=new Date(now);
+  document.getElementById("clock").textContent="Bây giờ: "+nd.toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh",weekday:"long",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  for(i=0;i<E.length;i++){
+    var e=E[i],el=document.getElementById("s"+i),c=document.getElementById("c"+i),diff=e.s-now;
+    c.className="card"+(now>=e.s+DUR?" past":"")+(i===nx?" next":"");
+    if(now>=e.s+DUR){el.className="st done";el.textContent="Đã thi";}
+    else if(now>=e.s){el.className="st now";el.textContent="Đang diễn ra";}
+    else{el.className="st "+(i===nx?"nx":"up");el.textContent="Còn "+fmt(diff);}
+  }
+  var h=document.getElementById("hero");
+  if(nx<0){h.innerHTML='<div class="l">Trạng thái</div><div class="n">Bạn đã thi xong tất cả các môn</div>';return;}
+  var x=E[nx],live=now>=x.s;
+  h.innerHTML='<div class="l">'+(live?"Đang diễn ra":"Môn thi tiếp theo")+'</div><div class="n">'+esc(x.n)+'</div>'+
+  '<div class="cd">'+(live?"Đang thi":fmt(x.s-now))+'</div>'+
+  '<div class="w">'+x.th+', '+x.d.split("-").reverse().join("/")+' · Kíp '+x.k+' ('+KIP[x.k].replace(":","h")+') · '+esc(x.ph)+'</div>';
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
